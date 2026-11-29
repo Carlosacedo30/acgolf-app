@@ -14,7 +14,7 @@ window.acgolfTextosEN = {
   'Mi hándicap': 'My handicap',
   '¿Cómo jugué?': 'How did I play?',
   'Últimas partidas': 'Recent rounds',
-  'Especial Sevilla – Betis': 'Sevilla – Betis special',
+  'Especial Sevilla Fútbol Club – Real Betis Balompié': 'Sevilla Fútbol Club – Real Betis Balompié special',
   'Reglas de golf': 'Rules of golf',
   'Consejos de golf': 'Golf tips',
   'Historia del golf': 'History of golf',

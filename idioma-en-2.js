@@ -304,7 +304,7 @@ window.acgolfTextosEN2 = {
 "¿Pasar a": "Move",
 "¿Quitarte del torneo?": "Leave the tournament?",
 "¿Qué es esto?": "What's this?",
-"⚽⛳ *ESPECIAL SEVILLA – BETIS* · Los Iscariotes Sevillistas contra béticos. Apúntate en tu equipo desde la app:": "⚽⛳ *SEVILLA – BETIS SPECIAL* · Los Iscariotes Sevilla fans against Betis fans. Sign up for your team in the app:",
+"⚽⛳ *ESPECIAL SEVILLA FÚTBOL CLUB – REAL BETIS BALOMPIÉ* · Los Iscariotes Sevillistas contra béticos. Apúntate en tu equipo desde la app:": "⚽⛳ *SEVILLA FÚTBOL CLUB – REAL BETIS BALOMPIÉ SPECIAL* · Los Iscariotes Sevilla fans against Betis fans. Sign up for your team in the app:",
 "✓ Estás aquí": "✓ You're here",
 "Anota los golpes de": "Score the shots of",
 "Aproximación a green": "Approach to the green",
