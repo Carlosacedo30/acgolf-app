@@ -33,7 +33,7 @@
     aviso = document.createElement('div');
     aviso.className = 'ins-aviso';
     aviso.setAttribute('role', 'dialog');
-    aviso.innerHTML = '<img src="icon-192.png" alt="" width="44" height="44"><div class="ins-txt"><b>' + titulo + '</b><span>' + texto + '</span></div>'
+    aviso.innerHTML = '<img src="icon-192.png?v=4" alt="" width="44" height="44"><div class="ins-txt"><b>' + titulo + '</b><span>' + texto + '</span></div>'
       + (boton ? '<button type="button" class="ins-si">' + boton.texto + '</button>' : '')
       + '<button type="button" class="ins-no" aria-label="Cerrar">✕</button>';
     document.body.appendChild(aviso);
