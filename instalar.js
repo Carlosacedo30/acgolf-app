@@ -4,9 +4,9 @@
 // - Android con Chrome: botón «Instalar» (o, si Chrome no lo ofrece, el camino por el menú ⋮).
 // - iPhone con Safari: Compartir → «Añadir a pantalla de inicio».
 (function(){
-  if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  if('serviceWorker' in navigator && /(^|\.)acgolf\.es$/.test(location.hostname)) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if(instalada) return;
+  if(instalada){ window.acgolfInstalarEstado = () => ({ instalada: true }); return; }
 
   const ua = navigator.userAgent || '';
   const iphone = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -20,6 +20,12 @@
   let cerradoHasta = 0; try { cerradoHasta = +localStorage.getItem('acgolfInstalarCerrado') || 0; } catch(e){}
 
   let aviso = null, eventoInstalar = null;
+  // La tarjeta «Ten acgolf como una app» del Inicio (instalar-tarjeta.js) pregunta aquí qué móvil es y si ya se puede instalar
+  window.acgolfInstalarEstado = () => ({ instalada: false, movil, iphone, android, dentroDeApp, iphoneNoSafari, puedeYa: !!eventoInstalar, cerradoHasta: (function(){ try { return +localStorage.getItem('acgolfInstalarCerrado') || 0; } catch(e){ return 0; } })() });
+  window.acgolfInstalarPosponer = function(){
+    try { localStorage.setItem('acgolfInstalarCerrado', String(Date.now() + 3 * 24 * 3600 * 1000)); } catch(e){}
+    if(aviso){ aviso.remove(); aviso = null; }
+  };
   const ICO_COMPARTIR = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 
   function pintar(titulo, texto, boton){
@@ -82,7 +88,7 @@
   // Para que se pueda pedir desde cualquier botón de la app («Instalar la app»)
   window.acgolfInstalar = function(){
     if(eventoInstalar){ eventoInstalar.prompt(); return; }
-    location.href = '/instalar.html'; // guía paso a paso para iPhone y Android
+    location.href = 'instalar.html'; // guía paso a paso para iPhone y Android
   };
 
   // Si en unos segundos el móvil no ha ofrecido «Instalar» por su cuenta, se explica cómo hacerlo
