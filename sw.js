@@ -5,7 +5,7 @@
    - La base de datos y las fotos de fuera van siempre por internet. */
 importScripts('sw-avisos.js?v=1'); // avisos al móvil (notificaciones)
 const CACHE = 'acgolf-ef16a94a';
-const PRECACHE = ["/", "/index.html", "/app-6451b82e53.css", "/app-4bcda30e87.js", "/manifest.json", "/icon-192.png", "/icon-512.png", "/instalar.html", "/almacen.js", "/instalar.js"];
+const PRECACHE = ["/", "/index.html", "/app-6451b82e53.css", "/app-7ac6d82b1b.js", "/manifest.json", "/icon-192.png", "/icon-512.png", "/instalar.html", "/almacen.js", "/instalar.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).catch(() => {}).then(() => self.skipWaiting()));
