@@ -8,8 +8,8 @@ html.nv-on .in-foto{ overflow:hidden; }
 .nv-cielo > svg.nv-tinte{ left:0; top:0; width:100%; height:262px; }
 .nv-nieve{ position:absolute; left:0; right:0; top:0; height:524px; animation:nv-cae 11s linear infinite; }
 .nv-nieve > svg{ position:relative; width:100%; height:262px; }
-.nv-caravana{ position:absolute; left:0; top:14px; width:640px; height:190px; animation:nv-pasa 20s linear infinite; }
-.nv-escala{ transform-origin:0 0; }
+.nv-caravana{ position:absolute; left:0; top:calc(env(safe-area-inset-top, 0px) + 6px); width:640px; height:190px; animation:nv-pasa 20s linear infinite; }
+.nv-escala{ transform-origin:0 0; transform:scale(.78); }
 .nv-escala svg{ position:relative; }
 @keyframes nv-pasa{ from{ transform:translateX(-690px); } to{ transform:translateX(100vw); } }
 @keyframes nv-cae{ from{ transform:translateY(-262px); } to{ transform:translateY(0); } }
@@ -29,7 +29,7 @@ html.nv-on #inNombre::after{ content:'Felices Fiestas'; display:block; margin-to
 /* Móviles bajos: la cabecera es más baja, los reyes se hacen más pequeños y no tocan el nombre */
 @media (max-height:700px){
   .nv-nieve > svg{ height:178px; } .nv-nieve{ height:356px; }
-  .nv-escala{ transform:scale(.6); } .nv-caravana{ top:-2px; }
+  .nv-escala{ transform:scale(.56); } .nv-caravana{ top:calc(env(safe-area-inset-top, 0px) + 2px); }
   @keyframes nv-cae{ from{ transform:translateY(-178px); } to{ transform:translateY(0); } }
   html.nv-on #inNombre::after{ font-size:16px; margin-top:3px; }
   .nv-cuenta{ min-height:42px; margin-bottom:8px; }
