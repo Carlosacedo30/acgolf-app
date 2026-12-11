@@ -2953,5 +2953,27 @@ window.acgolfPlantillasEN = [
 [
 "¡{n}, águila! Ni en la Ryder se ve esto, mi arma.",
 "{n}, eagle! You don't even see this at the Ryder Cup, my friend."
-]
+],
+["Has jugado {} de {} jornadas y ya no llegas al mínimo de {}: no tienes puesto.","You have played {} of {} rounds and can no longer reach the minimum of {}: you have no place."],
+["Cuentan tus {} mejores jornadas de {}.","Your {} best rounds out of {} count."],
+["Cuentan tus {} primeras jornadas de {}.","Your first {} rounds out of {} count."],
+["Se quita tu peor jornada de {}.","Your worst round out of {} is dropped."],
+["Suma de resultados · {} mejores de {}","Sum of results · best {} of {}"],
+["Suma de resultados · se quita la peor","Sum of results · worst one dropped"],
+["⚠ {} jugador no tiene cuenta","⚠ {} player has no account"],
+["⚠ {} jugadores no tienen cuenta","⚠ {} players have no account"],
+["Jornada {} de {} · próxima {}","Round {} of {} · next {}"],
+["¿Retirar a {} de la partida?","Withdraw {} from the game?"],
+["No se guarda nada suyo. El marcador pasa solo a otro jugador del grupo. Los demás grupos no cambian.","Nothing of theirs is saved. The scorer role passes to another player in the group. The other groups are unchanged."],
+["¿Abrir la tarjeta de {}?","Open {}'s card?"],
+["Podrás corregir sus golpes. Después hay que volver a cerrarla.","You will be able to correct their strokes. Afterwards it has to be closed again."],
+["Marca a {} · tarjeta cerrada","Scores for {} · card closed"],
+["Marca a {} · sin golpes","Scores for {} · no strokes"],
+["Marca a {} · va por el hoyo {}","Scores for {} · on hole {}"],
+["Marca a {}","Scores for {}"],
+["va por el hoyo {}","on hole {}"],
+["Faltan el hoyo {}. Toca un hoyo para apuntar el golpe.","Missing hole {}. Tap a hole to enter the stroke."],
+["Faltan los hoyos {}. Toca un hoyo para apuntar el golpe.","Missing holes {}. Tap a hole to enter the stroke."],
+["(6 + {} que se arrastran)","(6 + {} carried over)"],
+["TARJETA DE {}","{}'S CARD"]
 ];
