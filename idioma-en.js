@@ -386,3 +386,63 @@ window.acgolfPatronesEN = [
   [/^Hándicap de (.+)$/, (m, x) => 'Handicap of ' + x],
   [/^Aceptadas el (.+)$/, (m, f) => 'Accepted on ' + f]
 ];
+
+// --- Pantallas de ligas (Carlos, 11-dic-2026): textos y patrones que faltaban ---
+Object.assign(window.acgolfTextosEN || (window.acgolfTextosEN = {}), {
+  "Todavía no hay ninguna liga en tu grupo.": "There are no leagues in your group yet.",
+  "Ver la clasificación final": "See the final standings",
+  "Crear la liga con los apuntados": "Create the league with those signed up",
+  "Con empate va delante el de hándicap más bajo.": "In a tie, the lower handicap goes ahead.",
+  ". Con empate va delante el de hándicap más bajo.": ". In a tie, the lower handicap goes ahead.",
+  "Con empate va delante quien tiene mejor neto del año.": "In a tie, whoever has the better net of the year goes ahead.",
+  ". Con empate va delante quien tiene mejor neto del año.": ". In a tie, whoever has the better net of the year goes ahead.",
+  "Te faltan": "You need",
+  "Vas líder.": "You're leading.",
+  "Vas líder,": "You're leading,",
+  "Vas líder con": "You're leading with",
+  "Vas por delante, con": "You're ahead, with",
+  "Mismos puntos que": "Same points as",
+  "Mismo total que": "Same total as",
+  "los mismos puntos que": "the same points as",
+  "el mismo total que": "the same total as",
+  "Falta:": "Missing:",
+  ". Después, el Campeonato final.": ". Then, the Final Championship.",
+  "‹ VOLVER": "‹ BACK"
+});
+
+window.acgolfPatronesEN.push(
+  [/^para alcanzar a (.+)\.$/, (m, x) => 'to catch up with ' + x + '.'],
+  [/^por delante de (.+)\.$/, (m, x) => 'ahead of ' + x + '.'],
+  [/^Sin puesto · menos de (\d+) jornadas?$/, (m, n) => 'No place · fewer than ' + n + (n == 1 ? ' round' : ' rounds')],
+  [/^Para clasificar hay que haber jugado al menos (\d+) jornadas?\.$/, (m, n) => 'To qualify you must have played at least ' + n + (n == 1 ? ' round.' : ' rounds.')],
+  [/^Jornadas jugadas: (\d+) de (\d+)( · liga terminada)?$/, (m, a, b, t) => 'Rounds played: ' + a + ' of ' + b + (t ? ' · league finished' : '')],
+  [/^Todavía no hay ligas terminadas en (\d+)\. Cuando termine la primera, sus puntos salen aquí\.$/, (m, y) => 'There are no finished leagues in ' + y + ' yet. When the first one ends, its points will appear here.'],
+  [/^(\d+) jornadas? · (\d+) jugadores?$/, (m, a, b) => a + (a == 1 ? ' round' : ' rounds') + ' · ' + b + (b == 1 ? ' player' : ' players')],
+  [/^¿Quién entra en «(.+)»\?$/, (m, x) => 'Who joins “' + x + '”?']
+);
+
+window.acgolfPatronesEN.push(
+  [/^(\d+) puntos?$/, (m, n) => n + (n == 1 ? ' point' : ' points')],
+  [/^(\d+) golpes$/, (m, n) => n + ' strokes'],
+  [/^TU POSICIÓN · JORNADA (\d+) DE (\d+)$/, (m, a, b) => 'YOUR POSITION · ROUND ' + a + ' OF ' + b],
+  [/^Año (\d+) · suman las ligas terminadas\. Cuenta el 80 % de las ligas que juega cada uno\.$/, (m, y) => 'Year ' + y + ' · finished leagues add up. The best 80 % of the leagues each player plays count.'],
+  [/^(.+ · )?(\d+) jugadores? · (\d+) hoyos$/, (m, c, a, b) => (c || '') + a + (a == 1 ? ' player' : ' players') + ' · ' + b + ' holes'],
+  [/^(.+ · )?(\d+) jornadas? · (\d+) hoyos$/, (m, c, a, b) => (c || '') + a + (a == 1 ? ' round' : ' rounds') + ' · ' + b + ' holes']
+);
+window.acgolfTextosEN["Resaltado cuenta · tachado no cuenta (regla del 80 %)"] = "Highlighted counts · struck through does not count (80 % rule)";
+
+Object.assign(window.acgolfTextosEN, {
+  "No encontramos esta inscripción.": "We couldn't find this sign-up.",
+  "Puede que el organizador la haya borrado o que el enlace esté cortado. Pídele que te lo mande otra vez.": "The organiser may have deleted it, or the link may be cut off. Ask them to send it again.",
+  "Abrir a jugadores de otros grupos": "Open to players from other groups",
+  "Si lo dejas apagado, solo se apuntan los de tu grupo.": "If you leave it off, only people from your group can sign up.",
+  "Apagado: cada grupo tiene su propia Ryder y solo se apuntan los de tu grupo.": "Off: each group has its own Ryder and only people from your group sign up.",
+  "Capitán del equipo 1 (nombre completo, puedes dejarlo vacío)": "Captain of team 1 (full name, you can leave it empty)",
+  "Capitán del equipo 2 (nombre completo, puedes dejarlo vacío)": "Captain of team 2 (full name, you can leave it empty)"
+});
+window.acgolfPatronesEN.push(
+  [/^¡Estás apuntado con el (.+)!$/, (m, x) => "You're signed up with team " + x + '!'],
+  [/^Vas con el (.+)$/, (m, x) => "You're with team " + x],
+  [/^Soy del (.+)$/, (m, x) => "I'm on team " + x],
+  [/^Capitán del (.+)$/, (m, x) => 'Captain of team ' + x]
+);

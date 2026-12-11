@@ -387,3 +387,63 @@ window.acgolfPatronesFR = [
   [/^Hándicap de (.+)$/, (m, x) => 'Handicap de ' + x],
   [/^Aceptadas el (.+)$/, (m, f) => 'Acceptées le ' + f]
 ];
+
+// --- Pantallas de ligas (Carlos, 11-dic-2026): textos y patrones que faltaban ---
+Object.assign(window.acgolfTextosFR || (window.acgolfTextosFR = {}), {
+  "Todavía no hay ninguna liga en tu grupo.": "Il n'y a encore aucune ligue dans ton groupe.",
+  "Ver la clasificación final": "Voir le classement final",
+  "Crear la liga con los apuntados": "Créer la ligue avec les inscrits",
+  "Con empate va delante el de hándicap más bajo.": "En cas d'égalité, celui qui a le handicap le plus bas passe devant.",
+  ". Con empate va delante el de hándicap más bajo.": ". En cas d'égalité, celui qui a le handicap le plus bas passe devant.",
+  "Con empate va delante quien tiene mejor neto del año.": "En cas d'égalité, celui qui a le meilleur net de l'année passe devant.",
+  ". Con empate va delante quien tiene mejor neto del año.": ". En cas d'égalité, celui qui a le meilleur net de l'année passe devant.",
+  "Te faltan": "Il te manque",
+  "Vas líder.": "Tu es en tête.",
+  "Vas líder,": "Tu es en tête,",
+  "Vas líder con": "Tu es en tête avec",
+  "Vas por delante, con": "Tu es devant, avec",
+  "Mismos puntos que": "Mêmes points que",
+  "Mismo total que": "Même total que",
+  "los mismos puntos que": "les mêmes points que",
+  "el mismo total que": "le même total que",
+  "Falta:": "Il manque :",
+  ". Después, el Campeonato final.": ". Ensuite, le Championnat final.",
+  "‹ VOLVER": "‹ RETOUR"
+});
+
+window.acgolfPatronesFR.push(
+  [/^para alcanzar a (.+)\.$/, (m, x) => 'pour rattraper ' + x + '.'],
+  [/^por delante de (.+)\.$/, (m, x) => 'devant ' + x + '.'],
+  [/^Sin puesto · menos de (\d+) jornadas?$/, (m, n) => 'Sans place · moins de ' + n + (n == 1 ? ' journée' : ' journées')],
+  [/^Para clasificar hay que haber jugado al menos (\d+) jornadas?\.$/, (m, n) => 'Pour être classé, il faut avoir joué au moins ' + n + (n == 1 ? ' journée.' : ' journées.')],
+  [/^Jornadas jugadas: (\d+) de (\d+)( · liga terminada)?$/, (m, a, b, t) => 'Journées jouées : ' + a + ' sur ' + b + (t ? ' · ligue terminée' : '')],
+  [/^Todavía no hay ligas terminadas en (\d+)\. Cuando termine la primera, sus puntos salen aquí\.$/, (m, y) => 'Il n\'y a pas encore de ligue terminée en ' + y + '. Quand la première se terminera, ses points apparaîtront ici.'],
+  [/^(\d+) jornadas? · (\d+) jugadores?$/, (m, a, b) => a + (a == 1 ? ' journée' : ' journées') + ' · ' + b + (b == 1 ? ' joueur' : ' joueurs')],
+  [/^¿Quién entra en «(.+)»\?$/, (m, x) => 'Qui entre dans « ' + x + ' » ?']
+);
+
+window.acgolfPatronesFR.push(
+  [/^(\d+) puntos?$/, (m, n) => n + (n == 1 ? ' point' : ' points')],
+  [/^(\d+) golpes$/, (m, n) => n + ' coups'],
+  [/^TU POSICIÓN · JORNADA (\d+) DE (\d+)$/, (m, a, b) => 'TA POSITION · JOURNÉE ' + a + ' SUR ' + b],
+  [/^Año (\d+) · suman las ligas terminadas\. Cuenta el 80 % de las ligas que juega cada uno\.$/, (m, y) => 'Année ' + y + ' · les ligues terminées s\'additionnent. Compte 80 % des ligues que chacun joue.'],
+  [/^(.+ · )?(\d+) jugadores? · (\d+) hoyos$/, (m, c, a, b) => (c || '') + a + (a == 1 ? ' joueur' : ' joueurs') + ' · ' + b + ' trous'],
+  [/^(.+ · )?(\d+) jornadas? · (\d+) hoyos$/, (m, c, a, b) => (c || '') + a + (a == 1 ? ' journée' : ' journées') + ' · ' + b + ' trous']
+);
+window.acgolfTextosFR["Resaltado cuenta · tachado no cuenta (regla del 80 %)"] = "En surbrillance : compte · barré : ne compte pas (règle des 80 %)";
+
+Object.assign(window.acgolfTextosFR, {
+  "No encontramos esta inscripción.": "Nous n'avons pas trouvé cette inscription.",
+  "Puede que el organizador la haya borrado o que el enlace esté cortado. Pídele que te lo mande otra vez.": "L'organisateur l'a peut-être supprimée, ou le lien est coupé. Demande-lui de te l'envoyer à nouveau.",
+  "Abrir a jugadores de otros grupos": "Ouvrir aux joueurs d'autres groupes",
+  "Si lo dejas apagado, solo se apuntan los de tu grupo.": "Si tu le laisses désactivé, seuls ceux de ton groupe peuvent s'inscrire.",
+  "Apagado: cada grupo tiene su propia Ryder y solo se apuntan los de tu grupo.": "Désactivé : chaque groupe a sa propre Ryder et seuls ceux de ton groupe s'inscrivent.",
+  "Capitán del equipo 1 (nombre completo, puedes dejarlo vacío)": "Capitaine de l'équipe 1 (nom complet, tu peux laisser vide)",
+  "Capitán del equipo 2 (nombre completo, puedes dejarlo vacío)": "Capitaine de l'équipe 2 (nom complet, tu peux laisser vide)"
+});
+window.acgolfPatronesFR.push(
+  [/^¡Estás apuntado con el (.+)!$/, (m, x) => "Tu es inscrit avec l'équipe " + x + ' !'],
+  [/^Vas con el (.+)$/, (m, x) => "Tu es avec l'équipe " + x],
+  [/^Soy del (.+)$/, (m, x) => "Je suis de l'équipe " + x],
+  [/^Capitán del (.+)$/, (m, x) => "Capitaine de l'équipe " + x]
+);
