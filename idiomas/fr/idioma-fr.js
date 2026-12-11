@@ -447,3 +447,35 @@ window.acgolfPatronesFR.push(
   [/^Soy del (.+)$/, (m, x) => "Je suis de l'équipe " + x],
   [/^Capitán del (.+)$/, (m, x) => "Capitaine de l'équipe " + x]
 );
+
+Object.assign(window.acgolfTextosFR, {
+  "Crear una liga nueva": "Créer une nouvelle ligue",
+  "Y gestionar las ligas": "Et gérer les ligues"
+});
+
+Object.assign(window.acgolfTextosFR, {
+  "Quedan": "Il reste",
+  "bola": "boule",
+  "bolas": "boules",
+  "hueco libre": "place libre",
+  "huecos libres": "places libres",
+  "Hoy es el día": "C'est aujourd'hui",
+  "Terminado": "Terminé",
+  "Empieza el 1 de diciembre": "Commence le 1er décembre",
+  "Ganador": "Gagnant",
+  "Última bola colgada": "Dernière boule accrochée",
+  "águila": "eagle",
+  "águilas": "eagles",
+  "birdie": "birdie",
+  "birdies": "birdies",
+  "El árbol empezó con 10 huecos y, al llenarse, le ha salido una fila nueva.": "L'arbre a commencé avec 10 places et, en se remplissant, une nouvelle rangée est apparue.",
+  "El árbol está listo. Cada birdie que hagas desde el 1 de diciembre cuelga una bola.": "L'arbre est prêt. Chaque birdie réalisé à partir du 1er décembre accroche une boule."
+});
+window.acgolfPatronesFR.push(
+  [/^· hoyo (\S+) · (.+)$/, (m, h, d) => '· trou ' + h + ' · ' + d.replace(/^(\d+) de (\p{L}+)$/u, (x, n, mes) => n + ' ' + ({enero:'janvier',febrero:'février',marzo:'mars',abril:'avril',mayo:'mai',junio:'juin',julio:'juillet',agosto:'août',septiembre:'septembre',octubre:'octobre',noviembre:'novembre',diciembre:'décembre'}[mes] || mes))]
+);
+
+window.acgolfPatronesFR.push(
+  [/^(?:(\d+) birdies?)?(?: · )?(?:(\d+) águilas?)?$/, (m, b, a) => [b ? b + (b === '1' ? ' birdie' : ' birdies') : '', a ? a + ' eagle' + (a === '1' ? '' : 's') : ''].filter(Boolean).join(' · ')],
+  [/^· hoyo (\S+) · (\d+) de (\p{L}+)$/u, (m, h, d, mes) => { const M = {enero:'janvier',febrero:'février',marzo:'mars',abril:'avril',mayo:'mai',junio:'juin',julio:'juillet',agosto:'août',septiembre:'septembre',octubre:'octobre',noviembre:'novembre',diciembre:'décembre'}; return '· trou ' + h + ' · ' + d + ' ' + (M[mes] || mes); }]
+);

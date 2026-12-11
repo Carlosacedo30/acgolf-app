@@ -446,3 +446,35 @@ window.acgolfPatronesEN.push(
   [/^Soy del (.+)$/, (m, x) => "I'm on team " + x],
   [/^Capitán del (.+)$/, (m, x) => 'Captain of team ' + x]
 );
+
+Object.assign(window.acgolfTextosEN, {
+  "Crear una liga nueva": "Create a new league",
+  "Y gestionar las ligas": "And manage leagues"
+});
+
+Object.assign(window.acgolfTextosEN, {
+  "Quedan": "Remaining",
+  "bola": "bauble",
+  "bolas": "baubles",
+  "hueco libre": "free spot",
+  "huecos libres": "free spots",
+  "Hoy es el día": "Today is the day",
+  "Terminado": "Finished",
+  "Empieza el 1 de diciembre": "Starts on December 1",
+  "Ganador": "Winner",
+  "Última bola colgada": "Last bauble hung",
+  "águila": "eagle",
+  "águilas": "eagles",
+  "birdie": "birdie",
+  "birdies": "birdies",
+  "El árbol empezó con 10 huecos y, al llenarse, le ha salido una fila nueva.": "The tree started with 10 spots and, as it filled up, a new row appeared.",
+  "El árbol está listo. Cada birdie que hagas desde el 1 de diciembre cuelga una bola.": "The tree is ready. Every birdie you make from December 1 hangs a bauble."
+});
+window.acgolfPatronesEN.push(
+  [/^· hoyo (\S+) · (.+)$/, (m, h, d) => '· hole ' + h + ' · ' + d.replace(/^(\d+) de (\p{L}+)$/u, (x, n, mes) => ({enero:'January',febrero:'February',marzo:'March',abril:'April',mayo:'May',junio:'June',julio:'July',agosto:'August',septiembre:'September',octubre:'October',noviembre:'November',diciembre:'December'}[mes] || mes) + ' ' + n)]
+);
+
+window.acgolfPatronesEN.push(
+  [/^(?:(\d+) birdies?)?(?: · )?(?:(\d+) águilas?)?$/, (m, b, a) => [b ? b + (b === '1' ? ' birdie' : ' birdies') : '', a ? a + (a === '1' ? ' eagle' : ' eagles') : ''].filter(Boolean).join(' · ')],
+  [/^· hoyo (\S+) · (\d+) de (\p{L}+)$/u, (m, h, d, mes) => { const M = {enero:'January',febrero:'February',marzo:'March',abril:'April',mayo:'May',junio:'June',julio:'July',agosto:'August',septiembre:'September',octubre:'October',noviembre:'November',diciembre:'December'}; return '· hole ' + h + ' · ' + (M[mes] || mes) + ' ' + d; }]
+);
