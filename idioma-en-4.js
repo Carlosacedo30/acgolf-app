@@ -1275,6 +1275,7 @@ window.acgolfTextosEN4 = {
   "Cómo se juega": "How it is played",
   "Cómo se reparten los puntos": "How the points are shared",
   "Del 1 al 24 de diciembre": "From 1 to 24 December",
+  "Los Iscariotes y Los Domingueros, en un solo árbol": "Los Iscariotes and Los Domingueros, in one single tree",
   "Dos empatan arriba": "Two tie at the top",
   "El árbol empezó con 10 huecos y, al llenarse, le ha salido una fila nueva.": "The tree started with 10 spaces and, once full, it grew a new row.",
   "El árbol está listo. Cada birdie que hagas desde el 1 de diciembre cuelga una bola.": "The tree is ready. Every birdie you make from 1 December hangs a bauble.",
