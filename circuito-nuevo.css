@@ -66,3 +66,5 @@ html.in-on #cirPant .ci-elige .ci-bot{margin-top:0}
 html.in-on #cirPant .ci-apc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font:700 14px/1.3 Barlow,system-ui,Arial,sans-serif;color:#111316}
 html.in-on #cirPant .ci-apc span{flex:1;min-width:0}
 html.in-on #cirPant .ci-cie{margin-top:4px;font:600 13px/1.3 Barlow,system-ui,Arial,sans-serif;color:#4A5568}
+
+html.in-on #cirPant .ci-fl{display:flex;flex-direction:column;gap:6px;margin-top:10px;font:700 14px/1.3 Barlow,system-ui,Arial,sans-serif;color:#111316}
