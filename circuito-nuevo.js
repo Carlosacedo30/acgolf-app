@@ -24,13 +24,13 @@
   // El calendario decidido por Carlos (documento del proyecto «circuito-2027-calendario-19-dic»)
   const FINAL = '2027-12-05';
   const COMP = [
-    { id: 'ryder1', tipo: 'ryder', nombre: 'Ryder 1 Sevilla–Betis', desde: '2027-01-03', hasta: '2027-01-03', txt: 'Mejor de Sevilla y mejor de Betis' },
-    { id: 'navidad', tipo: 'liga', nombre: 'Liga de Navidad', desde: '2027-01-17', hasta: '2027-04-11', txt: '17 ene a 11 abr · cada 15 días · cuentan 5 de 6' },
+    { id: 'ryder1', cierra: '2027-01-03', tipo: 'ryder', nombre: 'Ryder 1 Sevilla–Betis', desde: '2027-01-03', hasta: '2027-01-03', txt: 'Mejor de Sevilla y mejor de Betis' },
+    { id: 'navidad', cierra: '2027-01-31', tipo: 'liga', nombre: 'Liga de Navidad', desde: '2027-01-17', hasta: '2027-04-11', txt: '17 ene a 11 abr · cada 15 días · cuentan 5 de 6' },
     { id: 'gur1', tipo: 'liga', nombre: 'Los Gurumelos 1', desde: '2026-11-01', hasta: '2027-02-28', txt: 'Entre semana · cuentan 5 de 6' },
-    { id: 'liga2', tipo: 'liga', nombre: 'Liga 2', desde: '2027-04-25', hasta: '2027-07-04', txt: '25 abr a 4 jul · cada 15 días · cuentan 5 de 6' },
-    { id: 'gur2', tipo: 'liga', nombre: 'Los Gurumelos 2', desde: '2027-04-28', hasta: '2027-06-02', txt: '28 abr a 2 jun · miércoles · cuentan 5 de 6' },
-    { id: 'ryder2', tipo: 'ryder', nombre: 'Ryder 2 · revancha', desde: '2027-06-13', hasta: '2027-06-13', txt: 'Mejor de cada equipo' },
-    { id: 'liga3', tipo: 'liga', nombre: 'Liga 3', desde: '2027-09-12', hasta: '2027-11-21', txt: '12 sep a 21 nov · cada 15 días · cuentan 5 de 6' }
+    { id: 'liga2', cierra: '2027-05-09', tipo: 'liga', nombre: 'Liga 2', desde: '2027-04-25', hasta: '2027-07-04', txt: '25 abr a 4 jul · cada 15 días · cuentan 5 de 6' },
+    { id: 'gur2', cierra: '2027-05-05', tipo: 'liga', nombre: 'Los Gurumelos 2', desde: '2027-04-28', hasta: '2027-06-02', txt: '28 abr a 2 jun · miércoles · cuentan 5 de 6' },
+    { id: 'ryder2', cierra: '2027-06-13', tipo: 'ryder', nombre: 'Ryder 2 · revancha', desde: '2027-06-13', hasta: '2027-06-13', txt: 'Mejor de cada equipo' },
+    { id: 'liga3', cierra: '2027-09-26', tipo: 'liga', nombre: 'Liga 3', desde: '2027-09-12', hasta: '2027-11-21', txt: '12 sep a 21 nov · cada 15 días · cuentan 5 de 6' }
   ];
   const DEMO_PODIO = { gur1: ['Pepe Ruiz', 'Carlos Acedo'], ryder1: ['Juan Ramon Burgos Cantos', 'Rafael Repullo'] };
   const DEMO_EQ = { ryder1: ['Sevilla', 'Betis'] };
@@ -38,6 +38,8 @@
   let podios = {};     // id del hueco → ['1.º', '2.º'] (en las Ryder: [mejor del equipo A, mejor del equipo B])
   let equiposRyder = {}; // id de la Ryder → [nombre equipo A, nombre equipo B]
   let cargado = false, cargando = false;
+  let ligasGrupo = [];   // ligas del grupo: [{ code, nombre }] para elegir cuál va en cada hueco
+  let eligiendo = null;  // hueco que el administrador está rellenando
 
   const miNombre = () => (window.miPerfil && window.miPerfil.player_name) || (DEMO ? 'Carlos Acedo' : '');
   const soyYo = n => !!miNombre() && norm(n) === norm(miNombre());
@@ -45,13 +47,14 @@
 
   // ---- Apuntarse al circuito (inscripción) ----
   let ins = null;   // { code, cerrada, hasta, players:[nombres] } o null si aún no está abierta
-  const esAdmin = () => !!(window.miPerfil && window.miPerfil.es_admin);
+  const DEMO_ADMIN = DEMO && /[?&]admin=1/.test(location.search);
+  const esAdmin = () => DEMO_ADMIN || !!(window.miPerfil && window.miPerfil.es_admin);
   const baseUrl = () => location.origin + location.pathname;
   function deFilaIns(row){
     if(!row) return null;
     const mg = Array.isArray(row.match_groups) ? row.match_groups : [];
     const g = mg.find(x => x && x.meta) || {}, m = g.meta || {};
-    return { code: row.code, cerrada: !!m.cerrada, hasta: m.hasta || '', players: Array.isArray(g.players) ? g.players.slice() : [] };
+    return { code: row.code, huecos: (m.huecos && typeof m.huecos === 'object') ? m.huecos : {}, comp: (m.comp && typeof m.comp === 'object') ? m.comp : {}, cerrada: !!m.cerrada, hasta: m.hasta || '', players: Array.isArray(g.players) ? g.players.slice() : [] };
   }
   const insCerrada = () => !!ins && (ins.cerrada || (ins.hasta && hoyIso() > ins.hasta));
   const estoyIns = () => !!ins && ins.players.some(n => soyYo(n));
@@ -59,7 +62,10 @@
     if(DEMO){
       const q = (location.search.match(/[?&]ins=(\w+)/) || [])[1] || 'pend';
       const base = ['Juan Ramon Burgos Cantos', 'Rafael Repullo', 'Jose Moises Romero Martinez', 'Segundo Benítez Fdez', 'Jorge Corpas Gonzalez'];
-      ins = q === 'no' ? null : { code: 'CIR27DEMO', cerrada: false, hasta: '2027-01-02', players: q === 'ok' ? ['Carlos Acedo'].concat(base) : base };
+      const pl = q === 'ok' ? ['Carlos Acedo'].concat(base) : base, cm = {};
+      ['ryder1', 'navidad', 'gur1', 'liga2', 'gur2', 'ryder2', 'liga3'].forEach(k => { cm[k] = pl.slice(); });
+      cm.liga2 = base.slice(0, 2); if(q === 'ok') cm.ryder2 = base.slice(0, 3);
+      ins = q === 'no' ? null : { code: 'CIR27DEMO', cerrada: false, hasta: '2027-01-02', players: pl, comp: cm };
       return;
     }
     if(typeof initSupabase !== 'function') return;
@@ -102,7 +108,7 @@
 
   // ---- Ryder: el mejor de cada equipo = mejor resultado NETO del día (golpes − hándicap de juego), decidido por Carlos el 19-dic-2026 ----
   async function ryderMejores(client){
-    const sal = { podios: {}, eq: {} };
+    const sal = { podios: {}, eq: {}, listas: {} };
     if(!window.acgolfRyder || typeof COURSES === 'undefined' || typeof hcpCampo !== 'function') return sal;
     const { data, error } = await client.from('rounds').select('id, code, match_groups, updated_at').eq('round_name', 'Ryder Cup').order('created_at', { ascending: false }).limit(30);
     if(error || !data) return sal;
@@ -110,7 +116,7 @@
       let r; try { r = window.acgolfRyder.deFila(row); } catch(e){ continue; }
       const dia = String(r.meta.date || r.meta.fecha || '');
       const c = COMP.find(x => x.tipo === 'ryder' && (r.meta.circuito === x.id || (dia && dia >= x.desde && dia <= x.hasta)));
-      if(!c || sal.podios[c.id]) continue;
+      if(!c || sal.listas[c.id]) continue;
       const campo = COURSES.find(x => x.id === r.meta.courseId) || COURSES.find(x => x.id === 'hato-verde'); if(!campo) continue;
       const n = (campo.par || []).length;
       const lados = { a: [], b: [] };
@@ -120,20 +126,34 @@
           const nom = (d[k] || [])[0], hc = (d['h' + k] || [])[0], golpes = ((d['g' + k] || [])[0]) || [];
           if(!nom || golpes.length < n) return;
           let suma = 0; for(let h = 0; h < n; h++){ const v = Number(golpes[h]); if(!(v > 0)){ return; } suma += v; }
-          lados[k].push({ nom, hc: (hc == null ? 99 : Number(hc)), neto: suma - hcpCampo(hc == null ? 0 : hc, campo, 'amarillas') });
+          lados[k].push({ nom, golpes: suma, hc: (hc == null ? 99 : Number(hc)), neto: suma - hcpCampo(hc == null ? 0 : hc, campo, 'amarillas') });
         });
       });
-      const mejor = l => { if(!l.length) return null; const m = Math.min.apply(null, l.map(x => x.neto)); const e = l.filter(x => x.neto === m); const h = Math.min.apply(null, e.map(x => x.hc)); return e.filter(x => x.hc === h).map(x => x.nom).join(' / '); };
-      const A = mejor(lados.a), B = mejor(lados.b);
-      if(A || B){ sal.podios[c.id] = [A || '', B || '']; sal.eq[c.id] = [r.meta.nombreA || 'Equipo A', r.meta.nombreB || 'Equipo B']; }
+      // Orden de cada equipo: mejor neto; si empatan, hándicap más bajo; si siguen empatados, menos golpes
+      const orden = l => l.slice().sort((x, y) => (x.neto - y.neto) || (x.hc - y.hc) || (x.golpes - y.golpes)).map(x => x.nom);
+      const LA = orden(lados.a), LB = orden(lados.b);
+      if(LA.length || LB.length){ sal.listas[c.id] = [LA, LB]; sal.eq[c.id] = [r.meta.nombreA || 'Equipo A', r.meta.nombreB || 'Equipo B']; }
     }
+    return sal;
+  }
+
+  // Norma de Carlos (19-dic-2026): quien ya tiene plaza en la final no ocupa otra; la plaza pasa al siguiente.
+  // Se reparte por orden de fin de cada competición. En las Ryder, la plaza es del mejor de cada equipo que aún no tenga plaza.
+  function asignar(listas){
+    const tiene = new Set(), sal = {};
+    COMP.slice().sort((a, b) => a.hasta < b.hasta ? -1 : a.hasta > b.hasta ? 1 : 0).forEach(c => {
+      const l = listas[c.id]; if(!l) return;
+      const coge = (lista, n) => { const g = []; for(const nom of (lista || [])){ if(g.length >= n) break; const k = norm(nom); if(tiene.has(k)) continue; tiene.add(k); g.push(nom); } return g; };
+      if(c.tipo === 'ryder'){ sal[c.id] = [coge(l[0], 1)[0] || '', coge(l[1], 1)[0] || '']; }
+      else sal[c.id] = coge(l, 2);
+    });
     return sal;
   }
 
   async function cargar(){
     if(cargando) return; cargando = true;
     try {
-      if(DEMO){ podios = JSON.parse(JSON.stringify(DEMO_PODIO)); equiposRyder = JSON.parse(JSON.stringify(DEMO_EQ)); cargado = true; return; }
+      if(DEMO){ ligasGrupo = [{ code: 'A1', nombre: 'Liga de Navidad' }, { code: 'A2', nombre: 'Los Gurumelos 1' }]; podios = JSON.parse(JSON.stringify(DEMO_PODIO)); equiposRyder = JSON.parse(JSON.stringify(DEMO_EQ)); cargado = true; return; }
       if(typeof initSupabase !== 'function' || typeof ligaDesdeFila !== 'function') return;
       const client = initSupabase(); if(!client) return;
       let q = client.from('rounds').select('id, code, grupo_id, match_groups, updated_at, created_at').is('course_id', null).eq('round_name', LIGA_TAG);
@@ -142,17 +162,23 @@
       const { data, error } = await q;
       if(error) throw error;
       const nuevo = {};
+      await leerIns();
+      const huecoDe = code => { const h = (ins && ins.huecos) || {}; return Object.keys(h).find(k => h[k] === code) || null; };
+      ligasGrupo = [];
       for(const row of (data || [])){
         const mg = Array.isArray(row.match_groups) ? row.match_groups : [];
         const meta = ((mg.find(g => g && g.meta) || {}).meta || {}).liga || {};
-        const hueco = meta.circuito; if(!hueco || nuevo[hueco]) continue;
+        ligasGrupo.push({ code: row.code, nombre: meta.nombre || 'Liga' });
+        const hueco = huecoDe(row.code) || meta.circuito; if(!hueco || nuevo[hueco]) continue;
         const l = ligaDesdeFila(row);
         let res = {}; try { res = await ligaResultados(l); } catch(e){ console.error(e); }
         const toda = ligaTabla(l, res, l.regla || 'todas');
-        nuevo[hueco] = toda.filter(f => f.entra && f.jugadas > 0).slice(0, 2).map(f => f.jugador);
+        // Norma de Carlos (19-dic-2026): en la liga manda su clasificación; si empatan a puntos, pasa el que ha dado menos golpes en total
+        const bruto = {}; Object.keys(res).forEach(k => { if(k.charAt(0) === '_' || !Array.isArray(res[k])) return; res[k].forEach(f => { if(f && f.jugador != null) bruto[f.jugador] = (bruto[f.jugador] || 0) + (Number(f.bruto) || 0); }); });
+        nuevo[hueco] = toda.filter(f => f.entra && f.jugadas > 0).sort((x, y) => (y.puntos - x.puntos) || ((bruto[x.jugador] || 9999) - (bruto[y.jugador] || 9999))).map(f => f.jugador);
       }
-      try { const ry = await ryderMejores(client); Object.assign(nuevo, ry.podios); equiposRyder = ry.eq; } catch(e){ console.error('Circuito: Ryder', e); }
-      podios = nuevo; cargado = true;
+      try { const ry = await ryderMejores(client); Object.assign(nuevo, ry.listas); equiposRyder = ry.eq; } catch(e){ console.error('Circuito: Ryder', e); }
+      podios = asignar(nuevo); cargado = true;
     } catch(e){ console.error('Circuito: no se pudo leer las ligas', e); cargado = true; }
     finally { cargando = false; }
   }
@@ -174,7 +200,24 @@
         sub = '<div class="ci-pod">' + pod.map((n, i) => (eqs ? esc(eqs[i]) + ': ' : (i + 1) + '.º ') + (!n ? '<span class="ci-nada">Por decidir</span>' : (soyYo(n) ? '<b>Tú</b>' : esc(n)))).join(' · ') + '</div>';
         pod.forEach((n, i) => { if(soyYo(n)) yo.push({ c, pos: c.tipo === 'ryder' ? 0 : i + 1 }); });
       } else if(est !== 'pronto' && c.tipo === 'liga') sub = '<div class="ci-pod ci-nada">Aún sin clasificar</div>';
-      return '<div class="ci-fila"><div class="ci-fh"><b>' + esc(c.nombre) + '</b>' + fecha + '</div><div class="ci-tx">' + esc(c.txt) + '</div>' + sub + '</div>';
+      let adm = '';
+      if(c.tipo === 'liga' && esAdmin()){
+        const code = (ins && ins.huecos && ins.huecos[c.id]) || '', lg = ligasGrupo.find(x => x.code === code);
+        adm = '<div class="ci-lig">' + (lg ? 'Liga: <b>' + esc(lg.nombre) + '</b>' : 'Aún sin liga elegida') + '</div>';
+        if(eligiendo === c.id){
+          adm += '<div class="ci-elige">' + (ligasGrupo.length ? ligasGrupo.map(x => '<button type="button" class="ci-bot ci-fuera" data-liga="' + esc(x.code) + '" data-hueco="' + c.id + '">' + esc(x.nombre) + (x.code === code ? ' ✓' : '') + '</button>').join('') : '<div class="ci-tx">Aún no hay ligas creadas en el grupo.</div>')
+            + (code ? '<button type="button" class="ci-mini" data-liga="" data-hueco="' + c.id + '">Quitar esta liga del hueco</button>' : '')
+            + '<button type="button" class="ci-mini" data-cancelar="1">Cancelar</button></div>';
+        } else adm += '<button type="button" class="ci-mini" data-elegir="' + c.id + '">' + (lg ? 'Cambiar liga' : 'Elegir liga') + '</button>';
+      }
+      let ap = '';
+      if(ins){
+        const lista = (ins.comp && ins.comp[c.id]) || [], yoEstoy = lista.some(n => soyYo(n)), abierta = !!c.cierra && hoyIso() <= c.cierra;
+        ap = '<div class="ci-apc"><span>' + (yoEstoy ? '✓ Estás apuntado' : (abierta ? 'No estás apuntado' : 'Inscripción cerrada')) + ' · ' + lista.length + ' apuntados</span>'
+          + (abierta ? '<button type="button" class="ci-mini" data-comp="' + c.id + '" data-q="' + (yoEstoy ? 1 : 0) + '">' + (yoEstoy ? 'Quitarme' : 'Apuntarme') + '</button>' : '') + '</div>'
+          + (abierta ? '<div class="ci-cie">Puedes apuntarte hasta el ' + larga(c.cierra) + '</div>' : '');
+      }
+      return '<div class="ci-fila"><div class="ci-fh"><b>' + esc(c.nombre) + '</b>' + fecha + '</div><div class="ci-tx">' + esc(c.txt) + '</div>' + sub + ap + adm + '</div>';
     }).join('');
     const tu = yo.length
       ? '<div class="ci-k">TU CIRCUITO</div><div class="ci-g">Ahora tendrías plaza en la final</div><div class="ci-p">' + (yo[0].pos ? 'Vas ' + yo[0].pos + '.º en ' : 'Eres el mejor de tu equipo en ') + esc(yo[0].c.nombre) + '</div>'
@@ -214,6 +257,10 @@
     else if(ev.target.closest('#ciAbrirIns') || ev.target.closest('#ciReabrir')) llamar('circuito_ins_admin', { p_accion: 'abrir' });
     else if(ev.target.closest('#ciCerrarIns')){ if(confirm('¿Cerrar la lista? Nadie más podrá apuntarse.')) llamar('circuito_ins_admin', { p_accion: 'cerrar' }); }
     else if(ev.target.closest('[data-quitar]')){ const n = ev.target.closest('[data-quitar]').getAttribute('data-quitar'); if(confirm('¿Quitar a ' + n + ' del circuito?')) llamar('circuito_ins_admin', { p_accion: 'quitar', p_nombre: n }); }
+    else if(ev.target.closest('[data-comp]')){ const b = ev.target.closest('[data-comp]'); llamar('circuito_comp_apuntar', { p_comp: b.getAttribute('data-comp'), p_quitar: b.getAttribute('data-q') === '1' }); }
+    else if(ev.target.closest('[data-elegir]')){ eligiendo = ev.target.closest('[data-elegir]').getAttribute('data-elegir'); pintar(); }
+    else if(ev.target.closest('[data-cancelar]')){ eligiendo = null; pintar(); }
+    else if(ev.target.closest('[data-hueco]')){ const b = ev.target.closest('[data-hueco]'); eligiendo = null; llamar('circuito_hueco', { p_hueco: b.getAttribute('data-hueco'), p_code: b.getAttribute('data-liga') || null }).then(() => cargar().then(pintar)); }
     else if(ev.target.closest('#ciWa')){ const u = 'https://wa.me/?text=' + encodeURIComponent(mensajeWA()); if(!window.open(u, '_blank')) location.href = u; }
   });
 
