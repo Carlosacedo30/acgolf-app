@@ -55,3 +55,14 @@ html.in-on #cirPant .ci-bot.ci-sec2{ background:none; border:1.5px solid #C9A54A
 html.in-on #cirPant .ci-bot.ci-fuera{ background:#fff; border:2px solid #8A6A1F; color:#6B4F12; box-shadow:none; }
 html.in-on #cirPant .ci-ap .ci-fh{ align-items:center; }
 html.in-on #cirPant .ci-mini{ min-height:40px; padding:0 14px; border-radius:999px; border:1.5px solid #8A6A1F; background:#fff; color:#6B4F12; font:800 14px/1 Archivo, system-ui, Arial, sans-serif; cursor:pointer; }
+
+/* Administrador: qué liga va en cada hueco */
+html.in-on #cirPant .ci-lig{margin-top:6px;font:600 14px/1.3 Barlow,system-ui,Arial,sans-serif;color:#4A5568}
+html.in-on #cirPant .ci-lig b{color:#111316}
+html.in-on #cirPant .ci-elige{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+html.in-on #cirPant .ci-elige .ci-bot{margin-top:0}
+
+/* Apuntarse a cada competición */
+html.in-on #cirPant .ci-apc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font:700 14px/1.3 Barlow,system-ui,Arial,sans-serif;color:#111316}
+html.in-on #cirPant .ci-apc span{flex:1;min-width:0}
+html.in-on #cirPant .ci-cie{margin-top:4px;font:600 13px/1.3 Barlow,system-ui,Arial,sans-serif;color:#4A5568}
