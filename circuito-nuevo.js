@@ -23,6 +23,7 @@
 
   // El calendario decidido por Carlos (documento del proyecto «circuito-2027-calendario-19-dic»)
   const FINAL = '2027-12-05';
+  const MIN_JORNADAS = 4;   // mínimo de jornadas jugadas (de 6) para optar a plaza en las ligas
   const COMP = [
     { id: 'ryder1', cierra: '2027-01-03', tipo: 'ryder', nombre: 'Ryder 1 Sevilla–Betis', desde: '2027-01-03', hasta: '2027-01-03', txt: 'Mejor de Sevilla y mejor de Betis' },
     { id: 'navidad', cierra: '2027-01-31', tipo: 'liga', nombre: 'Liga de Navidad', desde: '2027-01-17', hasta: '2027-04-11', txt: '17 ene a 11 abr · cada 15 días · cuentan 5 de 6' },
@@ -175,7 +176,9 @@
         const toda = ligaTabla(l, res, l.regla || 'todas');
         // Norma de Carlos (19-dic-2026): en la liga manda su clasificación; si empatan a puntos, pasa el que ha dado menos golpes en total
         const bruto = {}; Object.keys(res).forEach(k => { if(k.charAt(0) === '_' || !Array.isArray(res[k])) return; res[k].forEach(f => { if(f && f.jugador != null) bruto[f.jugador] = (bruto[f.jugador] || 0) + (Number(f.bruto) || 0); }); });
-        nuevo[hueco] = toda.filter(f => f.entra && f.jugadas > 0).sort((x, y) => (y.puntos - x.puntos) || ((bruto[x.jugador] || 9999) - (bruto[y.jugador] || 9999))).map(f => f.jugador);
+        // Norma de Carlos (19-dic-2026): para optar a plaza hay que jugar al menos 4 de las 6 jornadas (o poder llegar a 4 con las que faltan)
+        const faltan = (l.jornadas || []).filter(j => !((res[j.n] || []).length) && j.date >= hoyIso()).length;
+        nuevo[hueco] = toda.filter(f => f.entra && f.jugadas > 0 && f.jugadas + faltan >= MIN_JORNADAS).sort((x, y) => (y.puntos - x.puntos) || ((bruto[x.jugador] || 9999) - (bruto[y.jugador] || 9999))).map(f => f.jugador);
       }
       try { const ry = await ryderMejores(client); Object.assign(nuevo, ry.listas); equiposRyder = ry.eq; } catch(e){ console.error('Circuito: Ryder', e); }
       podios = asignar(nuevo); cargado = true;
@@ -222,7 +225,7 @@
     }).join('');
     const tu = yo.length
       ? '<div class="ci-k">TU CIRCUITO</div><div class="ci-g">Ahora tendrías plaza en la final</div><div class="ci-p">' + (yo[0].pos ? 'Vas ' + yo[0].pos + '.º en ' : 'Eres el mejor de tu equipo en ') + esc(yo[0].c.nombre) + '</div>'
-      : '<div class="ci-k">TU CIRCUITO</div><div class="ci-g">Aún no tienes plaza en la final</div><div class="ci-p">Quedando entre los 2 primeros de una competición, vas a la final.</div>';
+      : '<div class="ci-k">TU CIRCUITO</div><div class="ci-g">Aún no tienes plaza en la final</div><div class="ci-p">Quedando entre los 2 primeros de una competición, vas a la final. En las ligas hay que jugar al menos 4 de las 6 jornadas.</div>';
     caja.innerHTML = '<div class="ci-in"><button type="button" class="ci-volver" id="ciVolver">‹ Volver</button>'
       + '<h1 class="ci-t">Circuito 2027</h1><p class="ci-s">Los Iscariotes</p>'
       + '<div class="ci-tu">' + tu + '<div class="ci-fin">Final: domingo ' + larga(FINAL) + '</div></div>'
