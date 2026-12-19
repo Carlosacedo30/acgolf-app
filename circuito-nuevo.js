@@ -40,6 +40,7 @@
   let equiposRyder = {}; // id de la Ryder → [nombre equipo A, nombre equipo B]
   let cargado = false, cargando = false;
   let ligasGrupo = [];   // ligas del grupo: [{ code, nombre }] para elegir cuál va en cada hueco
+  let normasAbiertas = false;
   let eligiendo = null;  // hueco que el administrador está rellenando
 
   const miNombre = () => (window.miPerfil && window.miPerfil.player_name) || (DEMO ? 'Carlos Acedo' : '');
@@ -191,6 +192,21 @@
   caja.id = 'cirPant'; caja.className = 'ci'; caja.hidden = true;
   pantLiga.parentNode.insertBefore(caja, nav);
 
+  // Normas escritas del circuito (Carlos, 19-dic-2026). Si cambia una norma, se cambia aquí.
+  const NORMAS = [
+    ['Qué es', 'Siete competiciones de Los Iscariotes durante 2027: 2 Ryder Sevilla–Betis, 3 ligas y 2 ligas de Los Gurumelos. Terminan en una gran final.'],
+    ['La final', 'Domingo 5 de diciembre de 2027, a golpes y con el hándicap al 95 %.'],
+    ['Plazas', 'Cada competición da 2 plazas. En total, 14 plazas para la final.'],
+    ['Quién consigue plaza', 'En las ligas, los 2 primeros de la clasificación de la liga. En las Ryder, el mejor de cada equipo por resultado neto (golpes menos hándicap) de ese día.'],
+    ['Si hay empate', 'En las ligas pasa el que haya dado menos golpes en total. En las Ryder, el que tenga el hándicap más bajo y, si siguen empatados, el que haya dado menos golpes.'],
+    ['Mínimo en las ligas', 'Para optar a plaza hay que jugar al menos 4 de las 6 jornadas. En cada liga cuentan las 5 mejores jornadas.'],
+    ['Una plaza por persona', 'Quien ya tiene plaza en la final no ocupa otra. La plaza pasa al siguiente de esa competición.'],
+    ['Cómo apuntarse', 'Puedes apuntarte al circuito completo (las 7 competiciones) o a cada competición por separado, hasta su fecha límite. Si entras tarde en una liga, las jornadas que no jugaste cuentan 0.'],
+    ['Quién puede', 'Solo Los Iscariotes.']
+  ];
+  function normasHtml(){
+    return '<div class="ci-sec">NORMAS DEL CIRCUITO</div><div class="ci-lista">' + NORMAS.map((n, i) => '<div class="ci-fila ci-norma"><div class="ci-fh"><b>' + (i + 1) + '. ' + esc(n[0]) + '</b></div><div class="ci-tx">' + esc(n[1]) + '</div></div>').join('') + '</div>';
+  }
   function pintar(){
     const yo = [];
     const filas = COMP.map(c => {
@@ -232,6 +248,7 @@
       + bloqueIns()
       + '<div class="ci-sec">LAS 7 COMPETICIONES · 2 PLAZAS CADA UNA</div><div class="ci-lista">' + filas + '</div>'
       + '<button type="button" class="ci-bot ci-fuera" id="ciFinal">Ver la final · 14 plazas</button>'
+      + '<button type="button" class="ci-bot ci-fuera" id="ciNormas">' + (normasAbiertas ? 'Ocultar las normas' : 'Normas del circuito') + '</button>' + (normasAbiertas ? normasHtml() : '')
       + '<p class="ci-nota">Si alguien se clasifica dos veces, la plaza pasa al siguiente.</p>'
       + '<div class="ci-clas" id="ciClas" hidden></div></div>';
   }
@@ -260,6 +277,7 @@
   caja.addEventListener('click', ev => {
     if(ev.target.closest('#ciVolver')) cerrar();
     else if(ev.target.closest('#ciFinal')) pintarFinal();
+    else if(ev.target.closest('#ciNormas')){ normasAbiertas = !normasAbiertas; pintar(); }
     else if(ev.target.closest('#ciApuntar')) llamar('circuito_ins_apuntar', { p_quitar: false });
     else if(ev.target.closest('#ciQuitarme')){ if(confirm('¿Quitarte del circuito?')) llamar('circuito_ins_apuntar', { p_quitar: true }); }
     else if(ev.target.closest('#ciAbrirIns') || ev.target.closest('#ciReabrir')) llamar('circuito_ins_admin', { p_accion: 'abrir' });
