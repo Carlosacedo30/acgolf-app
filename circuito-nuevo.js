@@ -54,7 +54,7 @@
     if(!row) return null;
     const mg = Array.isArray(row.match_groups) ? row.match_groups : [];
     const g = mg.find(x => x && x.meta) || {}, m = g.meta || {};
-    return { code: row.code, huecos: (m.huecos && typeof m.huecos === 'object') ? m.huecos : {}, comp: (m.comp && typeof m.comp === 'object') ? m.comp : {}, cerrada: !!m.cerrada, hasta: m.hasta || '', players: Array.isArray(g.players) ? g.players.slice() : [] };
+    return { code: row.code, huecos: (m.huecos && typeof m.huecos === 'object') ? m.huecos : {}, comp: (m.comp && typeof m.comp === 'object') ? m.comp : {}, cierres: (m.cierres && typeof m.cierres === 'object') ? m.cierres : {}, cerrada: !!m.cerrada, hasta: m.hasta || '', players: Array.isArray(g.players) ? g.players.slice() : [] };
   }
   const insCerrada = () => !!ins && (ins.cerrada || (ins.hasta && hoyIso() > ins.hasta));
   const estoyIns = () => !!ins && ins.players.some(n => soyYo(n));
@@ -212,10 +212,11 @@
       }
       let ap = '';
       if(ins){
-        const lista = (ins.comp && ins.comp[c.id]) || [], yoEstoy = lista.some(n => soyYo(n)), abierta = !!c.cierra && hoyIso() <= c.cierra;
+        const lista = (ins.comp && ins.comp[c.id]) || [], yoEstoy = lista.some(n => soyYo(n)), fin = (ins.cierres && ins.cierres[c.id]) || c.cierra || '', abierta = !!fin && hoyIso() <= fin;
         ap = '<div class="ci-apc"><span>' + (yoEstoy ? '✓ Estás apuntado' : (abierta ? 'No estás apuntado' : 'Inscripción cerrada')) + ' · ' + lista.length + ' apuntados</span>'
           + (abierta ? '<button type="button" class="ci-mini" data-comp="' + c.id + '" data-q="' + (yoEstoy ? 1 : 0) + '">' + (yoEstoy ? 'Quitarme' : 'Apuntarme') + '</button>' : '') + '</div>'
-          + (abierta ? '<div class="ci-cie">Puedes apuntarte hasta el ' + larga(c.cierra) + '</div>' : '');
+          + (abierta ? '<div class="ci-cie">Puedes apuntarte hasta el ' + larga(fin) + '</div>' : '')
+          + (esAdmin() ? '<label class="ci-fl">Fecha límite para apuntarse <input type="date" data-cierre="' + c.id + '" value="' + esc(fin) + '" min="' + hoyIso() + '"></label>' : '');
       }
       return '<div class="ci-fila"><div class="ci-fh"><b>' + esc(c.nombre) + '</b>' + fecha + '</div><div class="ci-tx">' + esc(c.txt) + '</div>' + sub + ap + adm + '</div>';
     }).join('');
@@ -249,6 +250,10 @@
   function cerrar(){ caja.hidden = true; }
   window.acgolfCircuito = { abrir, cerrar };
 
+  caja.addEventListener('change', ev => {
+    const i = ev.target.closest && ev.target.closest('[data-cierre]');
+    if(i && i.value) llamar('circuito_cierre', { p_comp: i.getAttribute('data-cierre'), p_fecha: i.value });
+  });
   caja.addEventListener('click', ev => {
     if(ev.target.closest('#ciVolver')) cerrar();
     else if(ev.target.closest('#ciFinal')) pintarFinal();
