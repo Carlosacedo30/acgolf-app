@@ -83,7 +83,7 @@
     if(!d.puede) return '';
     let t = '<div class="eog-sec">INVITAR A OTRO GRUPO A UNA RYDER</div><div class="eog-card eog-form">'
       + '<label class="eog-l">Grupo invitado<select id="eogGrupo" class="eog-i">' + (d.grupos.length ? d.grupos.map(g => '<option value="' + esc(g.id) + '">' + esc(g.nombre) + '</option>').join('') : '<option value="">No hay otros grupos</option>') + '</select></label>'
-      + '<label class="eog-l">Nombre de la Ryder<input id="eogTitulo" class="eog-i" type="text" maxlength="60" placeholder="Ryder 3 · Sevilla–Betis"></label>'
+      + '<label class="eog-l">Nombre de la Ryder<input id="eogTitulo" class="eog-i" type="text" maxlength="60" placeholder="Ejemplo: Ryder de primavera"></label>'
       + '<label class="eog-l">Fecha<input id="eogFecha" class="eog-i" type="date" min="' + hoyIso() + '"></label>'
       + '<label class="eog-l">Campo<input id="eogLugar" class="eog-i" type="text" maxlength="60" placeholder="Hato Verde"></label>'
       + '<button type="button" class="eog-bot" id="eogEnviar">ENVIAR INVITACIÓN</button>'
