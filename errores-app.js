@@ -7,16 +7,17 @@
   const leer = () => { try { return JSON.parse(localStorage.getItem(COLA) || '[]'); } catch(e){ return []; } };
   const guardar = l => { try { localStorage.setItem(COLA, JSON.stringify(l.slice(-10))); } catch(e){} };
   // Sentry (Carlos, 26-dic-2026): el mismo aviso llega a Sentry con las líneas de código donde falló.
-  // SOLO en la web de pruebas. No se manda nombre, correo, golpes ni grupo, y no se carga ningún programa de fuera.
+  // En acgolf.es y en la web de pruebas (Carlos, 26-dic). No se manda nombre, correo, golpes ni grupo, y no se carga ningún programa de fuera.
   const SENTRY = 'https://o4512668014346240.ingest.de.sentry.io/api/4512668045410384/envelope/?sentry_version=7&sentry_key=e0b1142e4bb72e158f19a96922bed9de';
   function aSentry(mensaje, donde, pila){
-    if(!/\/pruebas\//.test(location.pathname)) return;
+    const entorno = /\/pruebas\//.test(location.pathname) ? 'pruebas' : /(^|\.)acgolf\.es$/.test(location.hostname) ? 'real' : null;
+    if(!entorno) return;
     try {
       const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
       const marcos = String(pila || '').split('\n').map(l => l.match(/(https?:\/\/[^\s)]+?):(\d+):(\d+)/)).filter(Boolean)
         .slice(0, 15).map(m => ({ filename: limpio(m[1]), lineno: +m[2], colno: +m[3] })).reverse();
       const ua = navigator.userAgent;
-      const suceso = { event_id: id, timestamp: Date.now() / 1000, platform: 'javascript', level: 'error', environment: 'pruebas',
+      const suceso = { event_id: id, timestamp: Date.now() / 1000, platform: 'javascript', level: 'error', environment: entorno,
         exception: { values: [{ type: 'Error', value: mensaje, stacktrace: marcos.length ? { frames: marcos } : undefined }] },
         tags: { pantalla: donde || 'sin pantalla', movil: /iPhone|iPad/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Ordenador' } };
       fetch(SENTRY, { method: 'POST', keepalive: true, referrerPolicy: 'no-referrer',
